@@ -17,12 +17,15 @@ const rawOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
 
 const corsOrigin = rawOrigins.includes('*') ? '*' : rawOrigins;
 
-app.use(
-  cors({
-    origin: corsOrigin,
-    methods: ['GET', 'POST', 'PUT', 'DELETE'],
-  })
-);
+const corsOptions = {
+  origin: corsOrigin,
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+  optionsSuccessStatus: 204,
+};
+
+app.use(cors(corsOptions));
+app.options('*', cors(corsOptions));
 app.use(express.json());
 
 // Root API status endpoint
