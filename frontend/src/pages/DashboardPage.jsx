@@ -116,7 +116,7 @@ function DashboardPage() {
         <div>
           <h1 className="h3 fw-bold mb-1">Dashboard</h1>
           <p className="text-secondary mb-0">
-            Overview of your events, statuses, and participant capacityy.
+            Overview of your events, statuses, and participant capacity.
           </p>
         </div>
         <button
